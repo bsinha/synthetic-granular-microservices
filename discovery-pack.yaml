@@ -1,0 +1,326 @@
+# Synthetic discovery inputs for the EuroSA Bank microservices landscape.
+# These are illustrative POC data, not findings about a real bank or a
+# formally endorsed McKinsey/ByteByteGo standard.
+schema_version: 1
+landscape_manifest: ../landscape-manifest.yaml
+discovery_stages:
+  business_discovery:
+    purpose: "Support retail customer, account, payment, risk, and compliance journeys in EU and ZA."
+    document_status: Synthetic business architecture baseline for a proof-of-concept landscape
+    executive_summary: >-
+      EuroSA Bank is a fictional retail-banking scenario used to explore how business
+      discovery can be connected to a deliberately granular microservice estate. The
+      modeled experience covers customer onboarding and domestic payment execution,
+      supported by customer, account, risk, compliance, ledger, and notification
+      capabilities. The repository contains illustrative service boundaries and
+      synthetic journeys; it does not contain evidence of a live banking operating
+      model, customer research, production controls, or regulatory compliance.
+    value_proposition:
+      customer: >-
+        Provide a coherent path to establish a customer profile, maintain core details,
+        and submit a domestic payment with a visible status outcome.
+      bank: >-
+        Make the business responsibilities, control points, information dependencies,
+        and service ownership visible enough to support architecture and migration
+        planning exercises.
+    business_objectives:
+      - Make customer onboarding responsibilities traceable across profile and compliance checks.
+      - Make payment handling traceable from request intake through ledger recording and customer communication.
+      - Surface capability overlaps, fragmented ownership, shared data, and dependency-chain risks for redesign discussion.
+    stakeholder_model:
+      status: Synthetic roles inferred for the example journeys; validate with business stakeholders.
+      actors:
+        - id: retail-customer
+          name: Retail customer
+          interest: Complete onboarding and submit or track a domestic payment.
+        - id: operations-analyst
+          name: Customer operations analyst
+          interest: Support incomplete or exceptional onboarding and customer record maintenance.
+        - id: compliance-analyst
+          name: Compliance analyst
+          interest: Review region-specific compliance evidence and exceptions.
+        - id: payment-operations-analyst
+          name: Payment operations analyst
+          interest: Investigate payment validation, execution, and reconciliation exceptions.
+      channels:
+        status: Conceptual placeholders; no channel implementation or channel requirements are present in the repository.
+        items: [customer digital channel, internal operations interface]
+    scope:
+      in_scope:
+        - Retail customer profile onboarding across identity, address, contact, compliance, and status responsibilities.
+        - Domestic payment request handling from initiation through validation, execution, ledger recording, status, and notification.
+        - EUR and ZAR examples across the synthetic EU and ZA operating footprint.
+        - Capability and service ownership analysis for the 16-service POC estate.
+      out_of_scope:
+        - Real customer onboarding, authentication, identity proofing, or account opening policy.
+        - External payment networks, settlement partners, clearing, FX, sanctions screening, and fraud decision policy.
+        - Product pricing, fees, customer eligibility policy, credit underwriting, and dispute operations.
+        - Actual regulatory interpretation, legal approval, production controls, and customer service commitments.
+    capability_details:
+      - id: customer-management
+        description: Maintain the core synthetic customer identity, KYC, address, contact, preference, and lifecycle-status records.
+        business_value: Provide a reusable customer profile foundation for account, risk, compliance, and communication journeys.
+        accountable_team: customer-squad
+      - id: account-management
+        description: Represent accounts, account rules, overdraft limits, and account lifecycle events.
+        business_value: Supply account context and rule inputs used by payment validation and servicing scenarios.
+        accountable_team: account-squad
+      - id: payments
+        description: Capture, validate, execute, track, and record domestic payment requests and ledger entries.
+        business_value: Make the payment lifecycle visible from customer intent to an auditable synthetic ledger record.
+        accountable_team: payments-squad
+      - id: risk-and-compliance
+        description: Store risk assessment outputs and regional compliance check records, including a ZA FICA scenario.
+        business_value: Identify where risk and compliance evidence participates in customer or payment journeys.
+        accountable_team: risk-squad
+      - id: customer-notifications
+        description: Represent customer communications associated with payment status and customer contact details.
+        business_value: Close the modeled payment journey with an outward-facing status communication.
+        accountable_team: platform-squad
+    journey_details:
+      customer-onboarding:
+        trigger: A retail customer asks to establish a customer profile in the synthetic bank scenario.
+        preconditions: No authentication, identity-proofing policy, or eligibility rules are defined in the repository.
+        completion: Customer identity and required regional compliance checks are represented and a customer status is recorded.
+        stages:
+          - name: Capture identity and KYC
+            capability: customer-management
+            service: customer-identity-service
+            business_output: Customer identity and KYC record captured
+            exception: Identity evidence requirements and failed-verification handling are undefined.
+          - name: Capture address
+            capability: customer-management
+            service: customer-address-service
+            business_output: Customer address record associated with the profile
+            exception: Address validation and residency-evidence rules are undefined.
+          - name: Capture contact details
+            capability: customer-management
+            service: customer-contact-service
+            business_output: Customer contact record available for service communication
+            exception: Contact verification and preferred-channel policy are undefined.
+          - name: Assess regional compliance
+            capability: risk-and-compliance
+            service: compliance-service
+            business_output: Compliance check and regional record represented
+            exception: ZA FICA is a scenario note; decision criteria and escalation are not specified.
+          - name: Record customer status
+            capability: customer-management
+            service: customer-status-service
+            business_output: Customer lifecycle status recorded
+            exception: Status model, approval authority, and rework path are undefined.
+        measures: [onboarding completion rate, elapsed time from request to recorded status, incomplete application rate, compliance exception rate]
+      domestic-payment:
+        trigger: An eligible customer submits a domestic payment request in EUR or ZAR.
+        preconditions: Account eligibility, available-balance semantics, payment limits, idempotency policy, and payment-rail rules are not defined.
+        completion: The payment is accepted, validated, executed, recorded, status-tracked, and communicated in the synthetic scenario.
+        stages:
+          - name: Capture payment intent
+            capability: payments
+            service: payment-initiation-service
+            business_output: Payment request recorded
+            exception: Duplicate submissions, invalid fields, and customer cancellation rules are undefined.
+          - name: Validate request
+            capability: payments
+            service: payment-validation-service
+            business_output: Validation result represented
+            exception: Rejection reasons, retry rules, and customer remediation are undefined.
+          - name: Apply account rules
+            capability: account-management
+            service: account-rules-service
+            business_output: Account rules and overdraft limits consulted
+            exception: Funds availability, limit precedence, and override authority are undefined.
+          - name: Execute payment
+            capability: payments
+            service: payment-execution-service
+            business_output: Execution record represented
+            exception: External rail, timeout, uncertain outcome, and compensation behavior are not modeled.
+          - name: Record ledger entry
+            capability: payments
+            service: ledger-service
+            business_output: Ledger entry represented
+            exception: Posting invariants and reconciliation procedure are undefined.
+          - name: Update payment status
+            capability: payments
+            service: payment-status-service
+            business_output: Customer-visible status represented
+            exception: Status vocabulary and terminal-state rules are undefined.
+          - name: Communicate outcome
+            capability: customer-notifications
+            service: notification-service
+            business_output: Notification record represented
+            exception: Delivery, consent, retry, and fallback-channel policies are undefined.
+        measures: [payment completion rate, payment rejection rate by reason, elapsed time to terminal status, ledger reconciliation exception rate, notification delivery rate]
+    operating_model:
+      statement: >-
+        The manifest assigns technical service ownership to synthetic teams. The
+        business accountability below is a proposed mapping for discussion and does
+        not establish real organization design or decision rights.
+      cross_capability_responsibilities:
+        - Product ownership should define customer outcomes, journey policy, and measurable service expectations.
+        - Operations should own exception handling, customer remediation, and payment reconciliation procedures.
+        - Compliance should define evidence requirements, regional decision policy, retention, and escalation paths.
+        - Service teams should align technical ownership with business capability ownership and data stewardship.
+    business_rules:
+      declared_scenario_constraints:
+        - EU and ZA are modeled operating regions.
+        - EUR and ZAR are modeled currencies.
+        - FICA checks are called out for the ZA footprint.
+      proposed_policy_questions:
+        - Define which customer evidence is mandatory by region and product.
+        - Define payment limits, available-funds rules, cut-off times, and supported rails.
+        - Define the authoritative payment status lifecycle and customer-facing language.
+        - Define consent, communication preferences, delivery retries, and notification fallback.
+        - Define decision authority, audit trail, retention, and manual-review processes.
+    business_measures:
+      status: Candidate measures only; baselines, targets, event definitions, and owners require business agreement.
+      candidates:
+        - name: Onboarding completion rate
+          definition: Completed profiles divided by onboarding starts
+          business_use: Track friction and abandonment in the onboarding journey.
+        - name: Onboarding cycle time
+          definition: Elapsed time from onboarding start to recorded customer status
+          business_use: Identify delay across profile capture and compliance checks.
+        - name: Payment completion rate
+          definition: Domestic payment requests reaching an agreed successful terminal state divided by submitted requests
+          business_use: Track end-to-end payment outcome.
+        - name: Payment exception rate
+          definition: Requests entering a business or operational exception state divided by submitted requests
+          business_use: Surface policy, data-quality, and downstream execution issues.
+        - name: Ledger reconciliation exception rate
+          definition: Executed payment records without a matching expected ledger outcome divided by executed payments
+          business_use: Monitor financial-record consistency.
+        - name: Notification delivery rate
+          definition: Notifications confirmed delivered divided by notifications attempted
+          business_use: Measure completion of customer communication.
+    business_risks:
+      - id: fragmented-customer-ownership
+        observation: Five customer services share customer_db.
+        impact: Changes and access to customer records may require coordination across multiple owners.
+        response: Define authoritative customer record ownership and data stewardship boundaries.
+      - id: payment-chain-dependency
+        observation: Payment processing is modeled as a synchronous multi-service chain.
+        impact: A downstream delay or failure may prevent timely completion or status communication.
+        response: Define business timeout, pending-state, retry, reconciliation, and customer-remediation policies.
+      - id: distributed-payment-state
+        observation: Payment request, validation, execution, ledger, and status responsibilities are split across services and databases.
+        impact: A partial failure may leave business status and ledger state inconsistent.
+        response: Define end-to-end invariants, exception ownership, and reconciliation procedures.
+      - id: undefined-regional-policy
+        observation: EU/ZA and FICA are scenario labels without policy detail.
+        impact: The model cannot establish legal compliance or determine required regional treatment.
+        response: Obtain qualified regional policy and legal review before production use.
+      - id: assumed-channels-and-roles
+        observation: User channels and stakeholder roles are not present in the source system inventory.
+        impact: Journey entry points and operational responsibilities may not match the intended business.
+        response: Validate stakeholder map, channel strategy, and role permissions with business owners.
+    assumptions_and_open_questions:
+      - area: customer-segments
+        question: "Are the journeys for retail individuals only, or should business customers and joint applicants be modeled?"
+      - area: channels
+        question: "Which customer channels and staff workbenches initiate or support each journey?"
+      - area: onboarding-policy
+        question: "What identity evidence, KYC decisions, screening, approval, and rework paths apply in each region?"
+      - area: payments
+        question: "Which domestic payment rails, cut-off times, value limits, fees, and cancellation rules are in scope?"
+      - area: funds-and-ledger
+        question: "What are the balance, reservation, posting, reversal, and reconciliation invariants?"
+      - area: exceptions
+        question: "Which teams own manual review, uncertain execution outcomes, customer complaints, and operational recovery?"
+      - area: service-levels
+        question: "What business hours, service availability, completion-time expectations, and customer notifications are required?"
+      - area: information-governance
+        question: "Which data is authoritative, who may access it, and what retention, residency, and deletion rules apply?"
+    capabilities:
+      - {id: customer-management, services: [customer-identity-service, customer-address-service, customer-contact-service, customer-preference-service, customer-status-service]}
+      - {id: account-management, services: [account-service, account-rules-service, account-lifecycle-service]}
+      - {id: payments, services: [payment-initiation-service, payment-validation-service, payment-execution-service, payment-status-service, ledger-service]}
+      - {id: risk-and-compliance, services: [risk-assessment-service, compliance-service]}
+      - {id: customer-notifications, services: [notification-service]}
+    journeys:
+      - id: domestic-payment
+        steps: [payment-initiation-service, payment-validation-service, account-rules-service, payment-execution-service, ledger-service, payment-status-service, notification-service]
+        outcome: Payment accepted, validated, executed, recorded, and communicated.
+      - id: customer-onboarding
+        steps: [customer-identity-service, customer-address-service, customer-contact-service, compliance-service, customer-status-service]
+        outcome: Customer identity and required regional compliance checks are recorded.
+    constraints: [EU and ZA operating regions, EUR and ZAR currencies, FICA checks for ZA]
+
+  application_discovery:
+    estate_type: Synthetic Java/Spring Boot microservices POC
+    service_count: 16
+    runtime: {language: Java, framework: Spring Boot, java_version: 17}
+    service_inventory_source: ../landscape-manifest.yaml
+    service_defaults: {http_api: OpenAPI 3.0.3, health_path: /api/health, port_range: [8101, 8116]}
+    architecture_observations:
+      - 16 independently named services span customer, account, payments, and supporting capabilities.
+      - Customer services share customer_db; account services share account_db; payment services share payment_db.
+      - Service-to-service dependencies are listed in the landscape manifest.
+      - Generated modules use synchronous REST configuration and MySQL persistence.
+
+  code_discovery:
+    source_layout: granular-services/<service-id>/src/main
+    language: Java
+    build: Maven
+    entrypoint_pattern: "<ServiceApplication>.main"
+    api_controller_pattern: "<ServiceController> under /api"
+    api_contract_pattern: openapi.yaml
+    configuration_pattern: src/main/resources/application.yml
+    schema_pattern: src/main/resources/db/migration/V1__init.sql
+    synthetic_code_notes:
+      - Generated controllers are demonstration stubs and return placeholder records.
+      - Generated entity and SQL models are minimal scaffolding, not complete banking schemas.
+      - Generator source is scripts/generate_granular_services.py.
+
+  data_discovery:
+    database_engine: MySQL
+    data_catalog_source: ../landscape-manifest.yaml
+    databases:
+      customer_db: {owner_services: [customer-identity-service, customer-address-service, customer-contact-service, customer-preference-service, customer-status-service], tables: [customers, customer_kyc, customer_addresses, customer_contacts, customer_preferences, customer_status], sharing_smell: shared_database}
+      account_db: {owner_services: [account-service, account-rules-service, account-lifecycle-service], tables: [accounts, account_rules, overdraft_limits, account_lifecycle_events], sharing_smell: shared_database}
+      payment_db: {owner_services: [payment-initiation-service, payment-validation-service, payment-execution-service, payment-status-service], tables: [payment_requests, payment_validations, payment_executions, payment_status], sharing_smell: shared_database}
+      ledger_db: {owner_services: [ledger-service], tables: [ledger_entries]}
+      risk_db: {owner_services: [risk-assessment-service], tables: [risk_scores]}
+      compliance_db: {owner_services: [compliance-service], tables: [compliance_checks, fica_records]}
+      notification_db: {owner_services: [notification-service], tables: [notifications]}
+    synthetic_data_policy:
+      pii: No real personal data; use fabricated values only.
+      financial_records: No real account, payment, or ledger records.
+      residency: Treat EU/ZA labels as scenario metadata, not a compliance determination.
+
+  integration_discovery:
+    interaction_style: Synchronous REST for declared service dependencies
+    dependency_source: ../landscape-manifest.yaml services[].depends_on
+    protocols: [HTTP, JSON]
+    external_systems: []
+    message_broker: None declared
+    known_patterns: [sync_rest_chain, distributed_transaction_path, shared_database]
+    notable_flows:
+      - {id: payment-execution-flow, path: [payment-initiation-service, payment-validation-service, payment-execution-service, ledger-service, payment-status-service], risk: Chained synchronous calls increase latency and failure propagation.}
+      - {id: customer-status-flow, path: [customer-identity-service, customer-address-service, customer-status-service], risk: Cross-service dependency and shared database complicate ownership.}
+
+  nfr_discovery:
+    status: Synthetic assumptions for exercise; no measured production SLOs are provided.
+    availability_target: 99.9%
+    latency_targets: {health_check_p95_ms: 200, internal_api_p95_ms: 500}
+    resilience: [timeouts on downstream calls, bounded retries for safe operations, circuit breakers, graceful degradation]
+    scalability: {stateless_api_replica_scaling: horizontal, database_scaling: assess_per_domain}
+    recovery: {rpo_minutes: 15, rto_minutes: 60}
+    observability: [structured_logs, request_correlation_id, service_metrics, distributed_traces]
+
+  security_discovery:
+    status: Synthetic discovery prompts; implementation is not asserted by generated stubs.
+    identity: {human_access: OIDC, service_access: OAuth2_client_credentials}
+    authorization: Least privilege with capability-level roles
+    data_protection: {transport: TLS, secrets: external_secret_store, sensitive_fields: classify_and_minimize}
+    controls_to_assess: [authentication_enforcement, authorization_checks, input_validation, audit_events, dependency_vulnerability_management, database_credentials, encryption_at_rest, retention_and_deletion]
+    regional_review: EU and ZA data handling and FICA obligations require qualified review before real use.
+
+  operational_discovery:
+    deployment_unit: One Spring Boot service per module
+    local_run: "cd granular-services/<service-id> && mvn spring-boot:run"
+    local_dependencies: [MySQL]
+    health_endpoint: /api/health
+    configuration: Environment-based DB_USERNAME and DB_PASSWORD; downstream URLs in application.yml
+    release: No CI/CD or deployment configuration is included in this repository snapshot.
+    runbooks_to_define: [service_startup_and_shutdown, database_migration_and_restore, dependency_outage, payment_failure_reconciliation, credential_rotation, incident_escalation]
+    ownership_source: ../landscape-manifest.yaml services[].team
