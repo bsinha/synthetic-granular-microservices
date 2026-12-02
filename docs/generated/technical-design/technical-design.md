@@ -196,6 +196,8 @@ These are configuration entries only. The generated controllers do not read `eur
 
 ## 8. Data architecture and persistence
 
+For the detailed data-discovery baseline, see [data-discovery.md](./data-discovery.md).
+
 ### Database topology
 
 | Database | Service owners in manifest | Declared tables |
