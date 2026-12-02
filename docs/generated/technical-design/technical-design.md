@@ -152,6 +152,8 @@ Each module contains `ServiceApplication` as the Spring Boot entry point, a `Ser
 
 ## 7. Interfaces and integration design
 
+For the detailed integration-discovery baseline, see [integration-discovery.md](./integration-discovery.md).
+
 ### HTTP contract pattern
 
 The current OpenAPI files are generated skeletons. Resource name is derived from the service ID by removing `-service` and replacing remaining hyphens with underscores.
@@ -273,6 +275,8 @@ No deployable infrastructure target is specified. Production placement, replicas
 5. Determine privacy, retention, deletion, residency, and regional control requirements with qualified owners; EU/ZA labels alone are not a compliance assessment.
 
 ## 11. Quality attributes and cross-cutting design
+
+Synthetic telemetry examples are available in [logs/README.md](logs/README.md). The primary `.log` files use a Log4J/SLF4J-style text format and demonstrate correlation, tracing, latency, dependency degradation, payment unknown-state handling, reconciliation, and SLO metrics without using real banking data.
 
 Targets in the discovery pack are proposals for an exercise, not measured service objectives.
 
