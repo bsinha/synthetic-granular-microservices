@@ -278,6 +278,8 @@ No deployable infrastructure target is specified. Production placement, replicas
 
 Synthetic telemetry examples are available in [logs/README.md](logs/README.md). The primary `.log` files use a Log4J/SLF4J-style text format and demonstrate correlation, tracing, latency, dependency degradation, payment unknown-state handling, reconciliation, and SLO metrics without using real banking data.
 
+Detailed synthetic discovery documents are available for [NFR](./nfr-discovery.md), [Security](./security-discovery.md), and [Operational](./operational-discovery.md) concerns.
+
 Targets in the discovery pack are proposals for an exercise, not measured service objectives.
 
 | Quality attribute | Proposed baseline | Design/implementation status |
